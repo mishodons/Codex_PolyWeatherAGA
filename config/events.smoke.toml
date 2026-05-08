@@ -1,0 +1,450 @@
+[runtime]
+db_path = "data/codex_polyweather_aga_corrected_v2.sqlite"
+metrics_path = "logs/corrected_v2_metrics.jsonl"
+offline_fixture = false
+market_data_mode = "websocket"
+clob_websocket_url = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+clob_websocket_warmup_seconds = 10.0
+clob_websocket_ping_seconds = 10.0
+clob_websocket_reconnect_seconds = 5.0
+forecast_refresh_seconds = 300
+metar_refresh_seconds = 60
+market_update_debounce_seconds = 2.0
+poll_interval_seconds = 300
+metrics_host = "127.0.0.1"
+metrics_port = 8765
+hybrid_enabled = true
+xweather_daily_enabled = true
+taf_enabled = true
+benchmark_mode = "shadow_live_plus_replay"
+baseline_engine = "codex_aga_snapshot"
+hybrid_engine = "polyweather_aga"
+
+[[events]]
+event_id = "highest-temperature-in-nyc-on-may-5-2026"
+title = "Highest temperature in NYC on May 5?"
+polymarket_slug = "highest-temperature-in-nyc-on-may-5-2026"
+condition_id = "0xd3b808c45499a3b37485f82a8e321938cb5467ef951ae88c5c186f2ab4607900"
+station_icao = "KLGA"
+latitude = 40.77945
+longitude = -73.88027
+timezone = "UTC"
+unit = "celsius"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1
+bankroll_usdc = 1000
+reviewed = true
+station_bias_offset = 0
+settlement_bias_offset = 0
+public_forecast_offset = 0
+alternate_model_offsets = []
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+sizing_mode = "target_payout_ladder"
+min_trade_notional_usdc = 0.01
+target_payout_usdc = 125.0
+tail_target_payout_pct = 1.0
+target_payout_confidence_floor = 0.35
+off_window_new_position_scale = 0.25
+trade_window_start_hour = 9
+trade_window_end_hour = 18
+tail_prune_probability = 0.005
+tail_prune_fraction = 0.75
+tail_prune_min_profit = 0.0005
+
+[[events.yes_tokens]]
+label = "76-77\u00b0F"
+lower = 75.5
+upper = 77.5
+token_id = "111644136595073516757374473550431564164586362510439067833419486931291626542910"
+
+[[events.yes_tokens]]
+label = "78-79\u00b0F"
+lower = 77.5
+upper = 79.5
+token_id = "101827606308684754353171470029018543355868066233467329140495026459591065309029"
+
+[[events.yes_tokens]]
+label = "80-81\u00b0F"
+lower = 79.5
+upper = 81.5
+token_id = "752351364287525816887569889364793004163609085591606837258627433617140821850"
+
+[[events.yes_tokens]]
+label = "82-83\u00b0F"
+lower = 81.5
+upper = 83.5
+token_id = "98574560884706499247785000793242311701760763922735176105357403435543229139973"
+
+[[events.yes_tokens]]
+label = "84-85\u00b0F"
+lower = 83.5
+upper = 85.5
+token_id = "59142330973038381992365730255757265477971081229706972894664474544462123464876"
+
+[[events.yes_tokens]]
+label = "86-87\u00b0F"
+lower = 85.5
+upper = 87.5
+token_id = "52843151085469488608394780868624551331645403408866626662962316076983431570669"
+
+[[events.yes_tokens]]
+label = "88-89\u00b0F"
+lower = 87.5
+upper = 89.5
+token_id = "44306035624153826948209753845755532906137170500178617660328628988499692126684"
+
+[[events.yes_tokens]]
+label = "90\u00b0F or higher"
+lower = 89.5
+token_id = "9467097110177739405225108915923301165772835767439559981846051229127616727454"
+
+[[events]]
+event_id = "highest-temperature-in-london-on-may-5-2026"
+title = "Highest temperature in London on May 5?"
+polymarket_slug = "highest-temperature-in-london-on-may-5-2026"
+condition_id = "0x540849eb7bfe8a96dbb2b375d986e4f663a6625032120962e945bc5714c07200"
+station_icao = "EGLC"
+latitude = 51.505
+longitude = 0.055
+timezone = "UTC"
+unit = "celsius"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1
+bankroll_usdc = 1000
+reviewed = true
+station_bias_offset = 0
+settlement_bias_offset = 0
+public_forecast_offset = 0
+alternate_model_offsets = []
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+sizing_mode = "target_payout_ladder"
+min_trade_notional_usdc = 0.01
+target_payout_usdc = 125.0
+tail_target_payout_pct = 1.0
+target_payout_confidence_floor = 0.35
+off_window_new_position_scale = 0.25
+trade_window_start_hour = 9
+trade_window_end_hour = 18
+tail_prune_probability = 0.005
+tail_prune_fraction = 0.75
+tail_prune_min_profit = 0.0005
+
+[[events.yes_tokens]]
+label = "16\u00b0C"
+lower = 15.5
+upper = 16.5
+token_id = "32790318116976358807701106859893429413534440573762123525675843413707952556119"
+
+[[events.yes_tokens]]
+label = "17\u00b0C"
+lower = 16.5
+upper = 17.5
+token_id = "102871576699656282831741222917401677381767661140299369168333066087740834270690"
+
+[[events.yes_tokens]]
+label = "18\u00b0C"
+lower = 17.5
+upper = 18.5
+token_id = "80270478485255959573726813641024106436015719354543113196648313785132529141227"
+
+[[events.yes_tokens]]
+label = "19\u00b0C"
+lower = 18.5
+upper = 19.5
+token_id = "71341950106089770350100570907521696180514690663862151242400273272958380948203"
+
+[[events.yes_tokens]]
+label = "20\u00b0C"
+lower = 19.5
+upper = 20.5
+token_id = "3036379759799306416874601652365989139992896428905526431775150451123102968156"
+
+[[events.yes_tokens]]
+label = "21\u00b0C or higher"
+lower = 20.5
+token_id = "104920564263335019688397629481156211140485775541169799560577685381572830284240"
+
+[[events]]
+event_id = "highest-temperature-in-seattle-on-may-5-2026"
+title = "Highest temperature in Seattle on May 5?"
+polymarket_slug = "highest-temperature-in-seattle-on-may-5-2026"
+condition_id = "0x271cc95f8e08a8ab2cd59cdff1e2bc80336851149f47a8b3763ffc4714b22b00"
+station_icao = "KSEA"
+latitude = 47.44467
+longitude = -122.31442
+timezone = "UTC"
+unit = "celsius"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1
+bankroll_usdc = 1000
+reviewed = true
+station_bias_offset = 0
+settlement_bias_offset = 0
+public_forecast_offset = 0
+alternate_model_offsets = []
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+sizing_mode = "target_payout_ladder"
+min_trade_notional_usdc = 0.01
+target_payout_usdc = 125.0
+tail_target_payout_pct = 1.0
+target_payout_confidence_floor = 0.35
+off_window_new_position_scale = 0.25
+trade_window_start_hour = 9
+trade_window_end_hour = 18
+tail_prune_probability = 0.005
+tail_prune_fraction = 0.75
+tail_prune_min_profit = 0.0005
+
+[[events.yes_tokens]]
+label = "59\u00b0F or below"
+upper = 59.5
+token_id = "77558783615095589620171452257685291877175565770813012558264963112452772008839"
+
+[[events.yes_tokens]]
+label = "60-61\u00b0F"
+lower = 59.5
+upper = 61.5
+token_id = "72742932632671003658432938483983210692049883607774189792592416278566864073672"
+
+[[events.yes_tokens]]
+label = "62-63\u00b0F"
+lower = 61.5
+upper = 63.5
+token_id = "18571596138847447935004040722078037371316172845172361391145798679344160175529"
+
+[[events.yes_tokens]]
+label = "64-65\u00b0F"
+lower = 63.5
+upper = 65.5
+token_id = "73348924022988880077772449485952538826196581788801863069953855938771292783836"
+
+[[events.yes_tokens]]
+label = "66-67\u00b0F"
+lower = 65.5
+upper = 67.5
+token_id = "80297160849182103858952248298337385180688072605098472063434351682387063139730"
+
+[[events.yes_tokens]]
+label = "68-69\u00b0F"
+lower = 67.5
+upper = 69.5
+token_id = "42473803670392600298153820627651611840124157695857646559652116536330201860441"
+
+[[events.yes_tokens]]
+label = "70-71\u00b0F"
+lower = 69.5
+upper = 71.5
+token_id = "70787011692669412727487988132583697662806116066543097086775462949605667796750"
+
+[[events.yes_tokens]]
+label = "72-73\u00b0F"
+lower = 71.5
+upper = 73.5
+token_id = "21700210838124933775971244006005119196236314626404826878853621602672046872521"
+
+[[events.yes_tokens]]
+label = "74-75\u00b0F"
+lower = 73.5
+upper = 75.5
+token_id = "45300737259696668219154054738394918821422244643431237157782426936233828583076"
+
+[[events.yes_tokens]]
+label = "76-77\u00b0F"
+lower = 75.5
+upper = 77.5
+token_id = "5742952042054299138379158181652870973094823679824469533364551198450779565869"
+
+[[events.yes_tokens]]
+label = "78\u00b0F or higher"
+lower = 77.5
+token_id = "13679764930959393928828819464183986557135390265223534954550652717503802976953"
+
+[[events]]
+event_id = "highest-temperature-in-paris-on-may-5-2026"
+title = "Highest temperature in Paris on May 5?"
+polymarket_slug = "highest-temperature-in-paris-on-may-5-2026"
+condition_id = "0x3a69fc1434a83aab75fec04bfcb755796a350bd5898ef7769271dccee1a40100"
+station_icao = "LFPB"
+latitude = 48.967
+longitude = 2.428
+timezone = "UTC"
+unit = "celsius"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1
+bankroll_usdc = 1000
+reviewed = true
+station_bias_offset = 0
+settlement_bias_offset = 0
+public_forecast_offset = 0
+alternate_model_offsets = []
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+sizing_mode = "target_payout_ladder"
+min_trade_notional_usdc = 0.01
+target_payout_usdc = 125.0
+tail_target_payout_pct = 1.0
+target_payout_confidence_floor = 0.35
+off_window_new_position_scale = 0.25
+trade_window_start_hour = 9
+trade_window_end_hour = 18
+tail_prune_probability = 0.005
+tail_prune_fraction = 0.75
+tail_prune_min_profit = 0.0005
+
+[[events.yes_tokens]]
+label = "15\u00b0C"
+lower = 14.5
+upper = 15.5
+token_id = "32592047057831052296882627115079558220395013769505699096892530373339646062617"
+
+[[events.yes_tokens]]
+label = "16\u00b0C"
+lower = 15.5
+upper = 16.5
+token_id = "109370012263060287285338815876485608952503589587229731912672360240097284862894"
+
+[[events.yes_tokens]]
+label = "17\u00b0C"
+lower = 16.5
+upper = 17.5
+token_id = "29232753442195766446102138796315435532836730065293581780050897054294346505799"
+
+[[events.yes_tokens]]
+label = "18\u00b0C"
+lower = 17.5
+upper = 18.5
+token_id = "105192675227000963641565489942293797815859998218308424155782358560300969900791"
+
+[[events.yes_tokens]]
+label = "19\u00b0C"
+lower = 18.5
+upper = 19.5
+token_id = "44556976784250832610205528276205567967545878981213094975190216751508968539257"
+
+[[events.yes_tokens]]
+label = "20\u00b0C or higher"
+lower = 19.5
+token_id = "95079100078473982566525087671364558838009254534939456997645037574126422796259"

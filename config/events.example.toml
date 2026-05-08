@@ -1,0 +1,324 @@
+[runtime]
+db_path = "data/codex_polyweather_aga.sqlite"
+metrics_path = "logs/polyweather_metrics.jsonl"
+offline_fixture = true
+market_data_mode = "websocket"
+clob_websocket_url = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+clob_websocket_warmup_seconds = 8.0
+clob_websocket_ping_seconds = 10.0
+clob_websocket_reconnect_seconds = 5.0
+forecast_refresh_seconds = 300
+metar_refresh_seconds = 60
+market_update_debounce_seconds = 2.0
+poll_interval_seconds = 300
+metrics_host = "127.0.0.1"
+metrics_port = 8765
+hybrid_enabled = true
+xweather_daily_enabled = true
+taf_enabled = true
+benchmark_mode = "shadow_live_plus_replay"
+baseline_engine = "codex_aga_snapshot"
+hybrid_engine = "polyweather_aga"
+
+[[events]]
+event_id = "nyc-demo-2026-05-05"
+title = "Demo NYC high temperature ladder"
+polymarket_slug = "demo-nyc-high-temperature"
+condition_id = "0x000000000000000000000000000000000000000000000000000000000000demo"
+station_icao = "KNYC"
+latitude = 40.7128
+longitude = -74.0060
+timezone = "America/New_York"
+unit = "fahrenheit"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1.0
+bankroll_usdc = 1000.0
+reviewed = true
+station_bias_offset = 0.2
+settlement_bias_offset = 0.0
+public_forecast_offset = 0.0
+alternate_model_offsets = [0.1, -0.1]
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+
+[[events.yes_tokens]]
+label = "<= 67F"
+upper = 67.0
+token_id = "demo-yes-le-67"
+
+[[events.yes_tokens]]
+label = "68F"
+lower = 67.5
+upper = 68.5
+token_id = "demo-yes-68"
+
+[[events.yes_tokens]]
+label = "69F"
+lower = 68.5
+upper = 69.5
+token_id = "demo-yes-69"
+
+[[events.yes_tokens]]
+label = "70F"
+lower = 69.5
+upper = 70.5
+token_id = "demo-yes-70"
+
+[[events.yes_tokens]]
+label = "71F"
+lower = 70.5
+upper = 71.5
+token_id = "demo-yes-71"
+
+[[events.yes_tokens]]
+label = "72F"
+lower = 71.5
+upper = 72.5
+token_id = "demo-yes-72"
+
+[[events.yes_tokens]]
+label = "73F"
+lower = 72.5
+upper = 73.5
+token_id = "demo-yes-73"
+
+[[events.yes_tokens]]
+label = "74F"
+lower = 73.5
+upper = 74.5
+token_id = "demo-yes-74"
+
+[[events.yes_tokens]]
+label = "75F"
+lower = 74.5
+upper = 75.5
+token_id = "demo-yes-75"
+
+[[events.yes_tokens]]
+label = ">= 76F"
+lower = 75.5
+token_id = "demo-yes-ge-76"
+
+[[events]]
+event_id = "miami-demo-2026-05-05"
+title = "Demo Miami high temperature ladder"
+polymarket_slug = "demo-miami-high-temperature"
+condition_id = "0x0000000000000000000000000000000000000000000000000000000000miami"
+station_icao = "KMIA"
+latitude = 25.7617
+longitude = -80.1918
+timezone = "America/New_York"
+unit = "fahrenheit"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1.0
+bankroll_usdc = 1000.0
+reviewed = true
+station_bias_offset = 0.1
+settlement_bias_offset = 0.0
+public_forecast_offset = 0.0
+alternate_model_offsets = [0.2, -0.1]
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+
+[[events.yes_tokens]]
+label = "<= 82F"
+upper = 82.0
+token_id = "miami-demo-yes-le-82"
+
+[[events.yes_tokens]]
+label = "83F"
+lower = 82.5
+upper = 83.5
+token_id = "miami-demo-yes-83"
+
+[[events.yes_tokens]]
+label = "84F"
+lower = 83.5
+upper = 84.5
+token_id = "miami-demo-yes-84"
+
+[[events.yes_tokens]]
+label = "85F"
+lower = 84.5
+upper = 85.5
+token_id = "miami-demo-yes-85"
+
+[[events.yes_tokens]]
+label = "86F"
+lower = 85.5
+upper = 86.5
+token_id = "miami-demo-yes-86"
+
+[[events.yes_tokens]]
+label = "87F"
+lower = 86.5
+upper = 87.5
+token_id = "miami-demo-yes-87"
+
+[[events.yes_tokens]]
+label = "88F"
+lower = 87.5
+upper = 88.5
+token_id = "miami-demo-yes-88"
+
+[[events.yes_tokens]]
+label = ">= 89F"
+lower = 88.5
+token_id = "miami-demo-yes-ge-89"
+
+[[events]]
+event_id = "chicago-demo-2026-05-05"
+title = "Demo Chicago high temperature ladder"
+polymarket_slug = "demo-chicago-high-temperature"
+condition_id = "0x0000000000000000000000000000000000000000000000000000000chicago"
+station_icao = "KORD"
+latitude = 41.8781
+longitude = -87.6298
+timezone = "America/Chicago"
+unit = "fahrenheit"
+target_metric = "temperature_max"
+settlement_date = "2026-05-05"
+bucket_size = 1.0
+bankroll_usdc = 1000.0
+reviewed = true
+station_bias_offset = 0.1
+settlement_bias_offset = 0.0
+public_forecast_offset = 0.0
+alternate_model_offsets = [0.1, -0.2]
+
+[events.strategy]
+mode = "whale_full_distribution"
+max_event_exposure_pct = 0.02
+max_city_day_exposure_pct = 0.02
+max_bucket_exposure_pct = 0.01
+max_cost_per_basket_usdc = 20.0
+min_edge = 0.0025
+min_confidence_adjusted_edge = 0.001
+central_min_edge = 0.004
+central_min_confidence = 0.55
+central_max_price = 0.95
+adjacent_width = 1
+adjacent_min_edge = 0.0025
+adjacent_max_price = 0.55
+cheap_tail_max_price = 0.015
+tail_min_abs_z = 1.5
+tail_min_edge = 0.0025
+stale_edge_threshold = 0.02
+nowcast_min_edge = 0.0025
+nowcast_blend_weight = 0.75
+forecast_disagreement_threshold = 1.0
+central_kelly_fraction = 0.08
+adjacent_kelly_fraction = 0.12
+tail_kelly_fraction = 0.25
+opportunistic_kelly_fraction = 0.16
+central_budget_pct = 0.50
+adjacent_budget_pct = 0.30
+tail_budget_pct = 0.20
+opportunistic_budget_pct = 0.25
+full_basket_edge_threshold = 0.001
+
+[[events.yes_tokens]]
+label = "<= 61F"
+upper = 61.0
+token_id = "chicago-demo-yes-le-61"
+
+[[events.yes_tokens]]
+label = "62F"
+lower = 61.5
+upper = 62.5
+token_id = "chicago-demo-yes-62"
+
+[[events.yes_tokens]]
+label = "63F"
+lower = 62.5
+upper = 63.5
+token_id = "chicago-demo-yes-63"
+
+[[events.yes_tokens]]
+label = "64F"
+lower = 63.5
+upper = 64.5
+token_id = "chicago-demo-yes-64"
+
+[[events.yes_tokens]]
+label = "65F"
+lower = 64.5
+upper = 65.5
+token_id = "chicago-demo-yes-65"
+
+[[events.yes_tokens]]
+label = "66F"
+lower = 65.5
+upper = 66.5
+token_id = "chicago-demo-yes-66"
+
+[[events.yes_tokens]]
+label = "67F"
+lower = 66.5
+upper = 67.5
+token_id = "chicago-demo-yes-67"
+
+[[events.yes_tokens]]
+label = ">= 68F"
+lower = 67.5
+token_id = "chicago-demo-yes-ge-68"
